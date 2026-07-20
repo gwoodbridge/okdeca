@@ -25,8 +25,11 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 96px; overflow-x: clip; }
-body { overflow-x: clip; }
+/* NOTE: no overflow-x on html/body — a non-visible overflow value here breaks
+   position:sticky on the header. Off-canvas/overhanging elements are position:
+   fixed (menu) or clipped by their own section (hero diamond), so the page
+   never overflows horizontally. */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   font-family: var(--font-body);
@@ -97,9 +100,13 @@ a { color: var(--blue-dark); }
 .main-nav .dropdown {
   visibility: hidden; opacity: 0; transform: translateY(6px);
   transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
-  position: absolute; top: 100%; left: 0; min-width: 250px;
+  position: absolute; top: calc(100% + 10px); left: 0; min-width: 250px;
   background: var(--white); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: var(--shadow-lift); padding: 8px; list-style: none;
+}
+/* invisible bridge so the pointer can cross the gap without closing the menu */
+.main-nav .dropdown::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
 }
 .main-nav > li:hover .dropdown,
 .main-nav > li:focus-within .dropdown { visibility: visible; opacity: 1; transform: translateY(0); }
@@ -321,9 +328,16 @@ table.data .price { font-family: var(--font-head); font-weight: 700; color: var(
     border-top: 1px solid var(--line);
   }
   body.nav-open .main-nav { transform: translateX(0); visibility: visible; }
-  body.nav-open { overflow: hidden; }
+  /* scroll lock: body is frozen in place (top set from JS to -scrollY) and the
+     header switches from sticky to fixed so it stays visible above the menu.
+     overflow:hidden on html/body is avoided — it breaks position:sticky. */
+  body.nav-open { position: fixed; left: 0; right: 0; }
+  body.nav-open .site-header { position: fixed; top: 0; left: 0; right: 0; }
+  .main-nav { overscroll-behavior: contain; }
   .main-nav > li > a { font-size: 1.05rem; padding: 14px 8px; color: var(--navy); }
   .main-nav > li > a:hover, .main-nav > li > a.active { color: var(--blue); background: var(--bg-blue-tint); }
+  .main-nav > li.mobile-cta > a,
+  .main-nav > li.mobile-cta > a:hover { color: #fff; background: var(--blue-dark); }
   .main-nav .dropdown {
     visibility: visible; opacity: 1; transform: none; transition: none;
     position: static; box-shadow: none; border: 0; min-width: 0;

@@ -146,7 +146,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.getElementById("nav-toggle");
   if (toggle) {
     toggle.addEventListener("click", () => {
-      const open = document.body.classList.toggle("nav-open");
+      const body = document.body;
+      const open = !body.classList.contains("nav-open");
+      if (open) {
+        body.dataset.scrollY = String(window.scrollY);
+        body.style.top = `-${window.scrollY}px`;
+        body.classList.add("nav-open");
+      } else {
+        body.classList.remove("nav-open");
+        body.style.top = "";
+        window.scrollTo(0, parseInt(body.dataset.scrollY || "0", 10));
+      }
       toggle.setAttribute("aria-expanded", String(open));
     });
   }
