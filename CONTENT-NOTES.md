@@ -19,7 +19,7 @@ on the live Wix site. The redesign resolves each with a "best guess" noted below
 
 - **FLC hotel room rate** says "$122.00 (10/19/25)" — the date is from last year's conference. Redesign shows the rate without the stale date.
 - **PEAK registration deadline** "September 17" has no year; location is TBD; payment address says "1500 W. 7th **Street**" while the footer says "**Avenue**". Redesign standardizes on Avenue.
-- **Campaign logo image** says "2025 #JOINTHEEXTRA" while the campaign is labeled 2026–27. A refreshed graphic would resolve the mismatch.
+- **"Go The Extra" campaign** on the old site was last year's Oklahoma campaign (its logo says "2025 #JOINTHEEXTRA"). Per the owner, the redesign now features the current national 2026–27 theme, **Next Big Thing**, using the official theme logo from deca.org/brand. Confirm whether the 2,000+ member state goal still stands this year.
 - **Oklahoma DECA Days** dates ("September 2", "September 9") have no year; flyers say 2026. OKC Thunder section is still "coming soon."
 - **CDC page on the old site is completely empty.** The redesign gives CDC a real section (dates from the footer + what happens at CDC) — review the wording.
 - **Statesman Study Guide PDF** is hosted on a *different* Wix account (`b3212cd6-...usrfiles.com`) — likely borrowed from another state's site. Download and re-upload it to the Oklahoma DECA Wix file manager so the link can't silently break.

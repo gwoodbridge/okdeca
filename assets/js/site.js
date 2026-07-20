@@ -18,7 +18,7 @@ const NAV = [
     label: "Membership", href: "membership.html", key: "membership",
     children: [
       { label: "Divisions & Dues", href: "membership.html" },
-      { label: "2026–27 Membership Campaign", href: "membership.html#campaign" },
+      { label: "2026–27 Membership Theme", href: "membership.html#campaign" },
       { label: "Bring DECA to Your School", href: "https://www.deca.org/start", ext: true },
       { label: "Member Registration System", href: "https://membership.decaregistration.com/deca", ext: true },
     ],
@@ -71,12 +71,6 @@ function navItem(item, activeKey) {
 function renderHeader() {
   const activeKey = document.body.dataset.page || "";
   return `
-  <div class="topbar">
-    <div class="wrap">
-      <span>Oklahoma DECA &middot; Stillwater, OK</span>
-      <span><a href="mailto:jake.phillips@careertech.ok.gov">jake.phillips@careertech.ok.gov</a> &nbsp;|&nbsp; 405.743.5419</span>
-    </div>
-  </div>
   <div class="nav-row">
     <a class="brand" href="index.html">
       <img src="assets/img/okdeca-wordmark-white.png" alt="Oklahoma DECA">
@@ -106,7 +100,7 @@ function renderFooter() {
         405.743.5419</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h2>Explore</h2>
         <ul>
           <li><a href="about.html">Mission &amp; Vision</a></li>
           <li><a href="leadership.html">Executive Council</a></li>
@@ -117,7 +111,7 @@ function renderFooter() {
         </ul>
       </div>
       <div>
-        <h4>DECA Network</h4>
+        <h2>DECA Network</h2>
         <ul>
           <li><a href="https://www.deca.org/" target="_blank" rel="noopener">DECA Inc.</a></li>
           <li><a href="https://membership.decaregistration.com/deca" target="_blank" rel="noopener">Member Registration</a></li>
@@ -127,7 +121,7 @@ function renderFooter() {
         </ul>
       </div>
       <div>
-        <h4>Upcoming Dates</h4>
+        <h2>Upcoming Dates</h2>
         <ul>
           <li><strong style="color:#fff">FLC</strong> &mdash; October 5, 2026 &middot; Norman</li>
           <li><strong style="color:#fff">CDC</strong> &mdash; February 3&ndash;4, 2027</li>
