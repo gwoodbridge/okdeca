@@ -17,8 +17,26 @@ keep editing the site after the rebuild. Work through this top-to-bottom.
 | Headings font | **Montserrat** (700/800) | In Wix's font list |
 | Body font | **Open Sans** (400/600) | In Wix's font list |
 
-Buttons: pill-shaped (fully rounded), solid blue with white text; secondary =
-white/outline. Cards: white, ~14px corner radius, soft shadow.
+Cards: white, ~14px corner radius, soft shadow.
+
+### Button designs (4 saved designs)
+
+Shared by all four: corners 100px (full pill), text style Heading 6
+(Montserrat Bold 15px — the theme's H6 slot is sized for buttons), no icon,
+no shadow, centered layout.
+
+| # | Design | Use on | Regular (fill / text / border) | Hover (fill / text / border) |
+|---|--------|--------|-------------------------------|------------------------------|
+| 1 | Primary | White/gray sections | `#0072CE` / `#FFFFFF` / 2px `#0072CE` | `#005AA5` / `#FFFFFF` / 2px `#005AA5` |
+| 2 | Secondary outline | White/gray sections | transparent / `#0072CE` / 2px `#0072CE` | `#E8F2FC` / `#0072CE` / 2px `#0072CE` |
+| 3 | White on blue | Blue strips (hero, CTA bands) | `#FFFFFF` / `#0072CE` / 2px `#FFFFFF` | `#E8F2FC` / `#0072CE` / 2px `#E8F2FC` |
+| 4 | White outline on blue | Blue strips | transparent / `#FFFFFF` / 2px `#FFFFFF` @70% | `#FFFFFF` @12% / `#FFFFFF` / 2px `#FFFFFF` @100% |
+
+Pairing rule: primary-style first, outline second; Designs 1+2 on light
+sections, 3+4 on blue sections. Saved in the builder account's "My Designs"
+(account-bound, not site-bound) AND as master copies on the hidden Style
+Guide page (site-bound — survives site transfer). If My Designs is
+unavailable, restyle from this table.
 
 ## 2. Header (Wix: Header section)
 
