@@ -231,6 +231,21 @@ table.data tr:nth-child(even) td { background: var(--bg-soft); }
 table.data .price { font-family: var(--font-head); font-weight: 700; color: var(--blue-dark); white-space: nowrap; }
 
 /* ---------- Misc blocks ---------- */
+.quote {
+  border-left: 4px solid var(--blue);
+  padding: 6px 0 6px 20px;
+  font-family: var(--font-head);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.5;
+}
+.img-caption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
 .notice {
   border-left: 4px solid var(--blue); background: var(--bg-blue-tint);
   border-radius: 0 10px 10px 0; padding: 16px 20px; font-size: 0.95rem;
