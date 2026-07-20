@@ -74,7 +74,83 @@ Manager) so old bookmarks and search results keep working.
   Upcoming Dates. Bottom line: "© {year} Oklahoma DECA. All rights reserved."
   **This replaces the "©2035 Urban Nomad Adventures" template leftover.**
 
-## 5. Mobile checklist (the old site's biggest weakness)
+## 5. CMS collections (Wix: CMS → Create Collection)
+
+Three collections cover nearly all of the content that changes every year. Connect
+them to repeaters with **datasets** — new items then appear automatically, with no
+layout editing. Set collection permissions to "Admin can add/update/delete" so the
+maintainer edits content, not structure.
+
+### Collection: Officers
+
+| Field | Wix type | Example |
+|-------|----------|---------|
+| Name | Text | Bryan Ding |
+| Role | Text | State President |
+| School | Text | Edmond North High School |
+| Photo | Image | (3:4 portrait, top-aligned crop) |
+| Division | Dropdown: High School / Collegiate | High School |
+| Sort Order | Number | 1 |
+
+Connections:
+- Executive Council page, "State Officers" repeater → dataset filtered
+  `Division = High School`, sorted by Sort Order ascending.
+- "Collegiate State Leadership" repeater → same collection, filtered
+  `Division = Collegiate`.
+- Annual update: delete outgoing officers, add the new ones, set Sort Order.
+  Adding an 8th or 9th officer just adds cards to the grid — no layout work.
+
+### Collection: Events
+
+| Field | Wix type | Example |
+|-------|----------|---------|
+| Event Name | Text | Fall Leadership Conference |
+| Start Date | Date | 2026-10-05 |
+| End Date | Date (optional) | — |
+| Date Display | Text | October 5, 2026 |
+| Location | Text | Embassy Suites & Convention Center, Norman |
+| Blurb | Text | Workshops, trading pin contest, and the MDA Miracle Minute. |
+| Details Link | URL | /flc |
+| Registration Link | URL (optional) | https://www.decaregistration.com/ok-flc |
+| Registration Window | Text (optional) | Opens Sept 3 · closes Sept 17 |
+| Category | Dropdown: Conference / DECA Days / Training | Conference |
+| Show On Homepage | Boolean | Yes |
+
+(`Date Display` exists because ranges like "February 3–4, 2027" don't format
+cleanly from raw dates; `Start Date` is still needed for sorting.)
+
+Connections:
+- Homepage "Upcoming Conferences & Events" repeater → filtered
+  `Show On Homepage = Yes`, sorted by Start Date, limit 4.
+- Conferences page "Season at a Glance" repeater → all items, sorted by Start Date.
+- Footer "Upcoming Dates" repeater → sorted by Start Date, limit 4.
+- One record per event. Editing the FLC record updates the homepage,
+  the conferences grid, and the footer at once — the old site's stale-date
+  problem can't recur.
+
+### Collection: Documents
+
+| Field | Wix type | Example |
+|-------|----------|---------|
+| Title | Text | Important Dates 2026–27 |
+| Subtitle | Text | PDF |
+| Category | Dropdown: Governance / Conference / Officer / Scholarship / Form | Governance |
+| File | Document (Media Manager) or URL | (uploaded PDF) |
+| Last Updated | Date | 2026-07-01 |
+
+Connections:
+- Get Involved "Forms" repeater → filtered `Category = Form`.
+- Get Involved "Documents" repeater → filtered `Category ≠ Form`.
+- About page "Association Documents" repeater → filtered `Category = Governance`.
+- FLC page doc list → filtered `Category = Conference`.
+- Replacing a PDF = replace the File on one record; every list linking it updates.
+  Adding a new document with a Category makes it appear in the matching list
+  automatically.
+
+Start with these three; add a News collection later only if someone will
+actually post to it.
+
+## 6. Mobile checklist (the old site's biggest weakness)
 
 After rebuilding each page, open Wix's mobile editor and verify:
 
@@ -86,7 +162,7 @@ After rebuilding each page, open Wix's mobile editor and verify:
    Network" cards with short text labels replace the five mismatched oval logos.
 5. Font size ≥ 16px for body text.
 
-## 6. Assets
+## 7. Assets
 
 Everything is in `assets/img/` — officer headshots, campaign logo, conference
 photos, sports-team logos, and both logo versions (stacked blue diamond, white
